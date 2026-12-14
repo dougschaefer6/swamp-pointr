@@ -1,0 +1,17 @@
+manifestVersion: 1
+name: "@dougschaefer/pointr"
+version: "2026.12.14.2"
+license: MIT
+repository: https://github.com/dougschaefer6/swamp-pointr
+description: "Pointr Cloud v10 content API toolkit for indoor maps and wayfinding. Authenticates with the license-key client-credentials grant or a Pointr Cloud user (password grant), and records the token's roles and permissions without storing the token. Lists sites, buildings and levels, indexes POIs by scope with external ids and centroids, reads features and published version stamps, and reads webhook configurations and deliveries. Pairs POIs with rooms, desks or other resources from any booking or directory system, as POI external ids or as a link list an application keeps. Feature upserts (PUT only, never the destructive POST replace), external-id assignment and site publishing are dry-run by default."
+additionalFiles:
+  - README.md
+  - LICENSE.txt
+labels:
+  - pointr
+  - wayfinding
+  - indoor-maps
+  - digital-signage
+  - geojson
+models:
+  - pointr/content.ts
