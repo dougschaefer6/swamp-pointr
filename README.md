@@ -47,6 +47,11 @@ swamp model create @dougschaefer/pointr-content my-pointr \
 
 ### Global arguments
 
+Every instance takes the same set of global arguments. Only `baseUrl` and
+`clientIdentifier` are required, and which of the credential arguments you
+fill in decides the grant described above, so a read-only instance can carry
+just `licenseKey` while a writing instance needs `username` and `password`.
+
 | Argument           | Default    | Notes                                                    |
 | ------------------ | ---------- | -------------------------------------------------------- |
 | `baseUrl`          | (required) | Instance API URL, e.g. `https://<tenant>-api.pointr.cloud`; https only |
@@ -59,6 +64,11 @@ swamp model create @dougschaefer/pointr-content my-pointr \
 | `maxRetries`       | `3`        | Retries for 429 (any verb) and 5xx (GET and PUT only)    |
 
 ## Model: `@dougschaefer/pointr-content`
+
+The extension ships one model type, and its methods split into reads that index
+the map hierarchy and its POIs, the three write methods that plan first and
+only touch Pointr with `dryRun: false`, and `matchResources`, which makes no
+API calls at all. The table lists each method with the resource it writes.
 
 | Method            | Writes              | What it does                                                                                     |
 | ----------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
@@ -73,8 +83,8 @@ swamp model create @dougschaefer/pointr-content my-pointr \
 | `listWebhooks`    | `webhooks`          | Webhook configurations and recent deliveries, credentials redacted                              |
 | `matchResources`  | `resourceLinks`     | Pair resources from any system with POIs; links and proposed eids (no API calls)                |
 
-Published POI reads are site-scoped only. Draft reads accept building and level
-scope.
+Published POI reads are site-scoped only, while draft reads also accept
+building and level scope.
 
 ## Write safeguards
 
@@ -176,7 +186,8 @@ are reported as ambiguous rather than guessed, and when the same id appears
 more than once the last record wins.
 
 The `resourceLinks` resource gives you the pairing two ways, so you can choose
-where it lives:
+whether it lives on the POI inside Pointr or in your own application's
+configuration:
 
 - **On the POI.** `proposedExternalIds` feeds `setExternalIds`, which stores
   each resource id as the POI's external id; `publishSite` then makes it
@@ -201,6 +212,10 @@ where it lives:
 ```
 
 ## Notes
+
+A few behaviours of the Pointr Cloud API itself shape how the model reads and
+how its errors should be interpreted, and they are worth knowing before you
+point it at a large site.
 
 - Pointr Cloud returns whole FeatureCollections with no paging; prefer building
   or level scope on large sites.
